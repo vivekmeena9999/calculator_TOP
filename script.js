@@ -1,19 +1,19 @@
 function add(a, b) {
-    return Number(a) + Number(b);
+    return Number((Number(a) + Number(b)).toFixed(4));
 }
 function subtract(a, b) {
-    return Number(a) - Number(b);
+    return  Number((Number(a) - Number(b)).toFixed(4));
 }
 function multipy(a, b) {
-    return Number(a) * Number(b);
+    return  Number((Number(a) * Number(b)).toFixed(4));
 }
 function divide(a, b) {
     if (!(Number(b))) {
         return "error divinding by 0 , press AC"
-    } return Number(a) / Number(b);
+    } return Number((Number(a) / Number(b)).toFixed(4));
 }
 function floorDivide(a, b) {
-    return Number(a) % Number(b);
+    return  Number((Number(a) % Number(b)).toFixed(4));
 }
 
 function operate(num1, operator, num2) {
@@ -39,10 +39,17 @@ function operate(num1, operator, num2) {
 function updateNum1(event) {
     let classList = event.target.classList
     let tempVar = '';
-    if (classList[1] == 'num') {
+    if (classList[1] == 'num' && classList[0] != 'decimal') {
         tempVar = `${classList[0][1]}`
         screen.textContent += `${tempVar}`
         var1 += tempVar;
+    }
+    else{
+        if(!(String(var1).split('').includes('.'))){
+        tempVar = `${event.target.textContent}`
+        screen.textContent += `${tempVar}`
+        var1 += tempVar;}
+        
     }
 
 }
@@ -50,14 +57,18 @@ function updateNum1(event) {
 function updateNum2(event) {
     let classList = event.target.classList
     let tempVar = '';
-    if (classList[1] == 'num') {
+    if (classList[1] == 'num' && classList[0] != 'decimal') {
         tempVar = `${classList[0][1]}`
         screen.textContent += `${tempVar}`
         var2 += tempVar;
 
     }
+     else{if(!(String(var2).split('').includes('.'))){
+        tempVar = `${event.target.textContent}`
+        screen.textContent += `${tempVar}`
+        var2 += tempVar;}
 
-}
+}}
 
 // This function is the main logic, try to understand it for a while.
 function updateOperator(event) {
@@ -129,6 +140,9 @@ function equalClicked(e) {
         var2 = ''
     }
 }
+
+
+
 let var1 = '';
 let var2 = '';
 let toggler = false;
